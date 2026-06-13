@@ -1,0 +1,30 @@
+{
+  "name": "deskrobot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DeskRobot — 桌面宠物养成系 Monorepo",
+  "scripts": {
+    "dev": "pnpm run --parallel dev:api dev:admin",
+    "dev:api": "pnpm --filter @deskrobot/api dev",
+    "dev:admin": "pnpm --filter @deskrobot/admin dev",
+    "dev:desktop": "pnpm --filter @deskrobot/desktop tauri:dev",
+    "build": "pnpm run -r build",
+    "build:api": "pnpm --filter @deskrobot/api build",
+    "build:admin": "pnpm --filter @deskrobot/admin build",
+    "build:desktop": "pnpm --filter @deskrobot/desktop build",
+    "db:generate": "pnpm --filter @deskrobot/api prisma:generate",
+    "db:migrate": "pnpm --filter @deskrobot/api prisma:migrate",
+    "db:push": "pnpm --filter @deskrobot/api prisma:push",
+    "db:seed": "pnpm --filter @deskrobot/api prisma:seed",
+    "docs:pdf": "node scripts/generate-all-pdfs.mjs",
+    "lint": "pnpm run -r lint"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@11.6.0",
+  "devDependencies": {
+    "md-to-pdf": "^5.2.5",
+    "typescript": "^5.8.3"
+  }
+}

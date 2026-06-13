@@ -1,0 +1,14 @@
+node_modules/
+dist/
+target/
+.turbo/
+*.log
+.env
+.env.local
+apps/api/.env
+apps/desktop/src-tauri/target/
+apps/desktop/dist/
+coverage/
+.DS_Store
+.cursor/
+*.tsbuildinfo

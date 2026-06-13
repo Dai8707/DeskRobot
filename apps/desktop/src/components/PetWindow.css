@@ -1,0 +1,62 @@
+.pet-root {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  background: transparent;
+}
+
+.pet-root:active {
+  cursor: grabbing;
+}
+
+.pet-sprite {
+  line-height: 0;
+  transform-origin: center center;
+}
+
+.pet-sprite--chibi {
+  display: grid;
+  place-items: end center;
+  padding-bottom: 2px;
+}
+
+.pet-image--bounce {
+  animation: pet-tap 0.32s ease;
+}
+
+.pet-image {
+  display: block;
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(231, 111, 81, 0.28)) drop-shadow(0 2px 4px rgba(28, 25, 23, 0.12));
+  animation: bob 2.4s ease-in-out infinite;
+  user-select: none;
+  pointer-events: none;
+}
+
+.pet-gif {
+  animation: none;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pet-tap {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(2px) scale(0.92);
+  }
+}

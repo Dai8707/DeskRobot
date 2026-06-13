@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 72" width="288" height="72">
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFB347"/>
+      <stop offset="100%" stop-color="#E8862A"/>
+    </linearGradient>
+    <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE8C8"/>
+      <stop offset="100%" stop-color="#FFD4A3"/>
+    </linearGradient>
+  </defs>
+  <!-- frame 1 -->
+  <g transform="translate(0,0)">
+    <ellipse cx="36" cy="58" rx="22" ry="3" fill="#000" opacity="0.12"/>
+    <path d="M18 44 Q36 28 54 44 L52 52 Q36 58 20 52 Z" fill="url(#fur)"/>
+    <ellipse cx="36" cy="48" rx="14" ry="10" fill="url(#belly)"/>
+    <circle cx="54" cy="36" r="16" fill="url(#fur)"/>
+    <polygon points="58,22 64,30 52,30" fill="url(#fur)"/>
+    <polygon points="62,24 68,28 58,28" fill="#FFB347"/>
+    <circle cx="60" cy="34" r="2.5" fill="#2D3142"/>
+    <circle cx="61" cy="33" r="0.8" fill="#fff"/>
+    <path d="M62 38 Q64 40 66 38" stroke="#C44536" stroke-width="1.2" fill="none"/>
+    <rect x="22" y="50" width="5" height="10" rx="2" fill="#D97706"/>
+    <rect x="44" y="52" width="5" height="8" rx="2" fill="#D97706"/>
+    <path d="M14 42 Q8 36 12 30" stroke="#E8862A" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M56 48 Q62 44 60 38" stroke="#E8862A" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- frame 2 -->
+  <g transform="translate(72,0)">
+    <ellipse cx="36" cy="58" rx="22" ry="3" fill="#000" opacity="0.12"/>
+    <path d="M18 44 Q36 28 54 44 L52 52 Q36 58 20 52 Z" fill="url(#fur)"/>
+    <ellipse cx="36" cy="48" rx="14" ry="10" fill="url(#belly)"/>
+    <circle cx="54" cy="36" r="16" fill="url(#fur)"/>
+    <polygon points="58,22 64,30 52,30" fill="url(#fur)"/>
+    <circle cx="60" cy="34" r="2.5" fill="#2D3142"/>
+    <path d="M62 38 Q64 40 66 38" stroke="#C44536" stroke-width="1.2" fill="none"/>
+    <rect x="24" y="48" width="5" height="12" rx="2" fill="#D97706"/>
+    <rect x="42" y="50" width="5" height="10" rx="2" fill="#D97706"/>
+    <path d="M14 40 Q6 38 10 32" stroke="#E8862A" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M56 46 Q64 42 62 36" stroke="#E8862A" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- frame 3 -->
+  <g transform="translate(144,0)">
+    <ellipse cx="36" cy="58" rx="22" ry="3" fill="#000" opacity="0.12"/>
+    <path d="M18 44 Q36 28 54 44 L52 52 Q36 58 20 52 Z" fill="url(#fur)"/>
+    <ellipse cx="36" cy="48" rx="14" ry="10" fill="url(#belly)"/>
+    <circle cx="54" cy="36" r="16" fill="url(#fur)"/>
+    <polygon points="58,22 64,30 52,30" fill="url(#fur)"/>
+    <circle cx="60" cy="34" r="2.5" fill="#2D3142"/>
+    <path d="M62 38 Q64 40 66 38" stroke="#C44536" stroke-width="1.2" fill="none"/>
+    <rect x="26" y="50" width="5" height="10" rx="2" fill="#D97706"/>
+    <rect x="40" y="48" width="5" height="12" rx="2" fill="#D97706"/>
+    <path d="M14 42 Q8 36 12 30" stroke="#E8862A" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M56 48 Q62 44 60 38" stroke="#E8862A" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- frame 4 -->
+  <g transform="translate(216,0)">
+    <ellipse cx="36" cy="58" rx="22" ry="3" fill="#000" opacity="0.12"/>
+    <path d="M18 44 Q36 28 54 44 L52 52 Q36 58 20 52 Z" fill="url(#fur)"/>
+    <ellipse cx="36" cy="48" rx="14" ry="10" fill="url(#belly)"/>
+    <circle cx="54" cy="36" r="16" fill="url(#fur)"/>
+    <polygon points="58,22 64,30 52,30" fill="url(#fur)"/>
+    <circle cx="60" cy="34" r="2.5" fill="#2D3142"/>
+    <path d="M62 38 Q64 40 66 38" stroke="#C44536" stroke-width="1.2" fill="none"/>
+    <rect x="22" y="48" width="5" height="12" rx="2" fill="#D97706"/>
+    <rect x="44" y="50" width="5" height="10" rx="2" fill="#D97706"/>
+    <path d="M14 40 Q6 38 10 32" stroke="#E8862A" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M56 46 Q64 42 62 36" stroke="#E8862A" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

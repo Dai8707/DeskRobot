@@ -1,0 +1,197 @@
+.chibi-cat {
+  display: block;
+  overflow: visible;
+  transform-origin: center bottom;
+}
+
+.chibi-cat__rig {
+  transform-origin: 50px 72px;
+}
+
+.chibi-cat__shadow {
+  transform-origin: 50px 93px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.chibi-cat__tail {
+  transform-origin: 22px 56px;
+}
+
+.chibi-cat__leg,
+.chibi-cat__paw {
+  transform-origin: center top;
+}
+
+.chibi-cat--walk .chibi-cat__rig {
+  animation: chibi-body-bob 0.48s ease-in-out infinite;
+}
+
+.chibi-cat--walk .chibi-cat__tail {
+  animation: chibi-tail-sway 0.96s ease-in-out infinite;
+}
+
+.chibi-cat--walk .chibi-cat__leg--fl {
+  animation: chibi-leg-a 0.48s ease-in-out infinite;
+}
+
+.chibi-cat--walk .chibi-cat__leg--br {
+  animation: chibi-leg-a 0.48s ease-in-out infinite;
+}
+
+.chibi-cat--walk .chibi-cat__leg--fr {
+  animation: chibi-leg-b 0.48s ease-in-out infinite;
+}
+
+.chibi-cat--walk .chibi-cat__leg--bl {
+  animation: chibi-leg-b 0.48s ease-in-out infinite;
+}
+
+.chibi-cat--walk .chibi-cat__paw--fl {
+  animation: chibi-paw-a 0.48s ease-in-out infinite;
+}
+
+.chibi-cat--walk .chibi-cat__paw--br {
+  animation: chibi-paw-a 0.48s ease-in-out infinite;
+}
+
+.chibi-cat--walk .chibi-cat__paw--fr {
+  animation: chibi-paw-b 0.48s ease-in-out infinite;
+}
+
+.chibi-cat--walk .chibi-cat__paw--bl {
+  animation: chibi-paw-b 0.48s ease-in-out infinite;
+}
+
+.chibi-cat--walk .chibi-cat__shadow {
+  animation: chibi-shadow-pulse 0.48s ease-in-out infinite;
+}
+
+.chibi-cat:not(.chibi-cat--walk):not(.chibi-cat--bounce) .chibi-cat__tail {
+  animation: chibi-tail-idle 2.8s ease-in-out infinite;
+}
+
+.chibi-cat:not(.chibi-cat--walk):not(.chibi-cat--bounce) .chibi-cat__rig {
+  animation: chibi-idle-breathe 3.2s ease-in-out infinite;
+}
+
+.chibi-cat--bounce .chibi-cat__rig {
+  animation: chibi-tap 0.34s ease;
+}
+
+@keyframes chibi-body-bob {
+  0%,
+  100% {
+    translate: 0 0;
+    scale: 1 1;
+  }
+  25% {
+    translate: 0 -1px;
+    scale: 1.02 0.98;
+  }
+  50% {
+    translate: 0 -2.5px;
+    scale: 0.98 1.02;
+  }
+  75% {
+    translate: 0 -1px;
+    scale: 1.01 0.99;
+  }
+}
+
+@keyframes chibi-tail-sway {
+  0%,
+  100% {
+    rotate: -4deg;
+  }
+  50% {
+    rotate: 8deg;
+  }
+}
+
+@keyframes chibi-leg-a {
+  0%,
+  100% {
+    translate: 0 0;
+    scale: 1 1;
+  }
+  50% {
+    translate: 0 -5px;
+    scale: 1 0.88;
+  }
+}
+
+@keyframes chibi-leg-b {
+  0%,
+  100% {
+    translate: 0 -5px;
+    scale: 1 0.88;
+  }
+  50% {
+    translate: 0 0;
+    scale: 1 1;
+  }
+}
+
+@keyframes chibi-paw-a {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+@keyframes chibi-paw-b {
+  0%,
+  100% {
+    translate: 0 -5px;
+  }
+  50% {
+    translate: 0 0;
+  }
+}
+
+@keyframes chibi-shadow-pulse {
+  0%,
+  100% {
+    scale: 1;
+    opacity: 0.14;
+  }
+  50% {
+    scale: 0.88 1;
+    opacity: 0.1;
+  }
+}
+
+@keyframes chibi-tap {
+  0%,
+  100% {
+    scale: 1;
+    translate: 0 0;
+  }
+  45% {
+    scale: 0.94 1.04;
+    translate: 0 2px;
+  }
+}
+
+@keyframes chibi-tail-idle {
+  0%,
+  100% {
+    rotate: -2deg;
+  }
+  50% {
+    rotate: 5deg;
+  }
+}
+
+@keyframes chibi-idle-breathe {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -1.5px;
+  }
+}

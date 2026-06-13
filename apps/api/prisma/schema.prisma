@@ -1,0 +1,136 @@
+// Prisma schema — DeskRobot PostgreSQL
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  phone     String?  @unique
+  nickname  String?
+  tier      String   @default("free") // free | pro
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  devices       UserDevice[]
+  orders        Order[]
+  subscriptions Subscription[]
+  entitlements  UserEntitlement[]
+  snapshots     UserSnapshot[]
+
+  @@map("users")
+}
+
+model UserDevice {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  deviceId  String   @map("device_id")
+  name      String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, deviceId])
+  @@map("user_devices")
+}
+
+model Product {
+  id          String   @id @default(uuid())
+  type        String // skin | pet_egg | action | accessory | season_pass | quote_pack
+  name        String
+  description String?
+  priceCents  Int      @map("price_cents")
+  previewUrl  String?  @map("preview_url")
+  assetUrl    String?  @map("asset_url")
+  status      String   @default("draft") // draft | published | archived
+  metadata    Json?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  orders Order[]
+
+  @@map("products")
+}
+
+model Order {
+  id          String    @id @default(uuid())
+  userId      String    @map("user_id")
+  productId   String    @map("product_id")
+  amountCents Int       @map("amount_cents")
+  currency    String    @default("CNY")
+  status      String    @default("pending")
+  channel     String?
+  channelTxId String?   @map("channel_tx_id")
+  expireAt    DateTime? @map("expire_at")
+  paidAt      DateTime? @map("paid_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  user    User    @relation(fields: [userId], references: [id])
+  product Product @relation(fields: [productId], references: [id])
+
+  @@map("orders")
+}
+
+model Subscription {
+  id                 String    @id @default(uuid())
+  userId             String    @map("user_id")
+  productId          String    @map("product_id")
+  status             String    @default("active")
+  currentPeriodStart DateTime? @map("current_period_start")
+  currentPeriodEnd   DateTime? @map("current_period_end")
+  createdAt          DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("subscriptions")
+}
+
+model UserEntitlement {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  productId String   @map("product_id")
+  grantedAt DateTime @default(now()) @map("granted_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@map("user_entitlements")
+}
+
+model UserSnapshot {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  version   Int      @default(1)
+  payload   Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId])
+  @@map("user_snapshots")
+}
+
+model AdminUser {
+  id           String   @id @default(uuid())
+  username     String   @unique
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("admin_users")
+}
+
+model Season {
+  id        String   @id @default(uuid())
+  name      String
+  startAt   DateTime @map("start_at")
+  endAt     DateTime @map("end_at")
+  priceCents Int     @map("price_cents")
+  config    Json?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("seasons")
+}

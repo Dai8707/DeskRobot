@@ -1,0 +1,41 @@
+.admin-sider {
+  background: #1c1917 !important;
+}
+
+.admin-sider-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 18px 16px;
+}
+
+.admin-menu {
+  background: transparent !important;
+  border-inline-end: none !important;
+  padding: 0 10px;
+}
+
+.admin-menu .ant-menu-item {
+  border-radius: 10px !important;
+  margin-inline: 0 !important;
+  width: 100% !important;
+}
+
+.admin-header {
+  background: #fff !important;
+  padding-inline: 24px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(28, 25, 23, 0.06);
+}
+
+.admin-content {
+  margin: 24px;
+  min-height: 280px;
+}
+
+.admin-content .ant-table-wrapper,
+.admin-content .ant-card {
+  background: #fff;
+}
